@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ingredient Dish Suggester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🍳 Dish Suggester</h1>
+<p>Enter 5 ingredients you have:</p>
+
+<input type="text" id="ing1" placeholder="Ingredient 1"><br>
+<input type="text" id="ing2" placeholder="Ingredient 2"><br>
+<input type="text" id="ing3" placeholder="Ingredient 3"><br>
+<input type="text" id="ing4" placeholder="Ingredient 4"><br>
+<input type="text" id="ing5" placeholder="Ingredient 5"><br><br>
+
+<button onclick="suggestDish()">Suggest Dish</button>
+
+<div id="output" class="result"></div>
+
+<script>
+
+const recipes = [
+    {
+        name: "Omelette",
+        ingredients: ["egg", "onion", "salt", "pepper"],
+        image: "https://images.unsplash.com/photo-1551218808-94e220e084d2",
+        description: "A quick and fluffy omelette perfect for breakfast."
+    },
+    {
+        name: "Tomato Pasta",
+        ingredients: ["pasta", "tomato", "garlic", "olive oil"],
+        image: "https://images.unsplash.com/photo-1525755662778-989d0524087e",
+        description: "Simple Italian-style tomato pasta."
+    },
+    {
+        name: "Chicken Stir Fry",
+        ingredients: ["chicken", "soy sauce", "garlic", "vegetables"],
+        image: "https://images.unsplash.com/photo-1604908176997-431dbb1c3f9f",
+        description: "Quick stir fry packed with flavor."
+    },
+    {
+        name: "Grilled Cheese Sandwich",
+        ingredients: ["bread", "cheese", "butter"],
+        image: "https://images.unsplash.com/photo-1604908176997-431dbb1c3f9f",
+        description: "Crispy outside, melted cheese inside."
+    }
+];
+
+function suggestDish() {
+
+    const userIngredients = [
+        document.getElementById("ing1").value.toLowerCase(),
+        document.getElementById("ing2").value.toLowerCase(),
+        document.getElementById("ing3").value.toLowerCase(),
+        document.getElementById("ing4").value.toLowerCase(),
+        document.getElementById("ing5").value.toLowerCase()
+    ];
+
+    let bestMatch = null;
+    let maxMatches = 0;
+
+    recipes.forEach(recipe => {
+        let matchCount = 0;
+
+        recipe.ingredients.forEach(ingredient => {
+            if (userIngredients.includes(ingredient)) {
+                matchCount++;
+            }
+        });
+
+        if (matchCount > maxMatches) {
+            maxMatches = matchCount;
+            bestMatch = recipe;
+        }
+    });
+
+    const output = document.getElementById("output");
+
+    if (bestMatch && maxMatches > 0) {
+        output.innerHTML = `
+            <h2>${bestMatch.name}</h2>
+            <p>${bestMatch.description}</p>
+            <img src="${bestMatch.image}" alt="${bestMatch.name}">
+        `;
+    } else {
+        output.innerHTML = "<h2>No matching dish found. Try different ingredients!</h2>";
+    }
+}
+
+</script>
+
+</body>
+</html>
